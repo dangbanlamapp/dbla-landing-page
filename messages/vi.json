@@ -18,6 +18,9 @@
     "legal": "Pháp lý",
     "language": "Ngôn ngữ"
   },
+  "Preloader": {
+    "loading": "Đang tải"
+  },
   "Nav": {
     "main": "Điều hướng chính",
     "home": "Trang chủ",
