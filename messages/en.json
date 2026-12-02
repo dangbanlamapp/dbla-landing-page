@@ -18,6 +18,9 @@
     "legal": "Legal",
     "language": "Language"
   },
+  "Preloader": {
+    "loading": "Loading"
+  },
   "Nav": {
     "main": "Main",
     "home": "Home",

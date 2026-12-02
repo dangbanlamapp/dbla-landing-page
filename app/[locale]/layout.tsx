@@ -8,7 +8,7 @@ import NoiseOverlay from "@/app/components/NoiseOverlay";
 import Preloader from "@/app/components/Preloader";
 import SmoothScroll from "@/app/components/SmoothScroll";
 import { SiteSettingsProvider } from "@/app/components/SiteSettingsProvider";
-import { getProjects, getSiteSettings } from "@/sanity/lib/content";
+import { getSiteSettings } from "@/sanity/lib/content";
 import { SanityLive } from "@/sanity/lib/live";
 import { pageLocale } from "@/i18n/locale";
 import { routing } from "@/i18n/routing";
@@ -59,14 +59,8 @@ export default async function RootLayout({
   const locale = await pageLocale(params);
 
   // Fetched here because the root layout is the one thing every route shares:
-  // settings feed the menu and footer on whichever page renders them, and the
-  // preloader flips through the project cards before any page is showing.
-  // The homepage fetches the same project list again; Next dedupes the two
-  // identical requests within one render.
-  const [settings, projects] = await Promise.all([
-    getSiteSettings(locale),
-    getProjects(locale),
-  ]);
+  // settings feed the menu and footer on whichever page renders them.
+  const settings = await getSiteSettings(locale);
 
   return (
     <html lang={locale} className={`${grotesk.variable} h-full antialiased`}>
@@ -96,7 +90,7 @@ export default async function RootLayout({
               and Lenis starts fresh. LanguageSwitch makes that a full page load
               on purpose rather than pretending otherwise.
             */}
-            <Preloader mockups={projects.map((project) => project.src)}>
+            <Preloader>
               <SmoothScroll>{children}</SmoothScroll>
             </Preloader>
           </SiteSettingsProvider>
