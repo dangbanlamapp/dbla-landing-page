@@ -257,6 +257,14 @@ export default function HeaderBg() {
             growTo="180vmin"
             collapsed
           />
+          {/*
+            The last ring of the wave doubles as the Mission dial's rim: Intro
+            hides this one and shows its own identical ring the moment its pin
+            engages (the hand-off is documented there). Its `growTo` must stay
+            equal to Intro's RIM, and the id is what Intro looks it up by.
+            Intro also fades this whole section out over the start of its pin,
+            so the scroll timeline's ending below plays out unseen there.
+          */}
           <DashedCircle
             dots="vertical"
             id="seed-circle"
