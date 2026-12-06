@@ -7,6 +7,7 @@ import { SplitText } from "gsap/SplitText";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import DashedCircle from "./DashedCircle";
 import ScopeBar from "./ScopeBar";
+import { fallToSeam, PEAK, SEAM, SEAM_SCALE } from "./circle-fall";
 import ServiceBlock, { type Service } from "./ServiceBlock";
 import { useTranslations } from "next-intl";
 
@@ -78,7 +79,21 @@ export default function Services({
       // A viewport for the heading to arrive in, then one per service. Derived
       // rather than a literal so content and pin length cannot drift apart.
       const HEADING_DUR = 1;
-      const VIEWPORTS = TEXT_AT + HEADING_DUR + services.length;
+
+      // A closing beat after the last service has gone: the dashed rings and
+      // their labels clear, leaving only the orange, the beige circle, the
+      // ruler and the cross. That bare image is the exact first frame of
+      // OurMotto, which pins in this section's place the moment this pin
+      // releases — so whatever is still on screen here at the end has to be
+      // something the motto draws too. Change what this leaves behind and the
+      // motto's opening layers have to change with it.
+      //
+      // Half a viewport also lands VIEWPORTS on a whole number (with the usual
+      // 0.5 TEXT_AT), so the last pulse below — which runs a full viewport
+      // from the last whole position — finishes on the pin's end instead of
+      // stretching the timeline past its spacer.
+      const OUTRO = 0.5;
+      const VIEWPORTS = TEXT_AT + HEADING_DUR + services.length + OUTRO;
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -225,8 +240,13 @@ export default function Services({
       // Clamped to the pulses actually available: the schedule is driven by two
       // independent things (how many stops are declared, how long the pin runs)
       // and this is where they are reconciled, rather than letting a long STOPS
-      // list quietly place tweens past the end of the timeline.
-      const LAST_BEAT = Math.min(STOPS.length - 1, VIEWPORTS - CIRCLE_SETTLES);
+      // list quietly place tweens past the end of the timeline. The outro is
+      // left out of the count: no ring is born or widened while the layer is
+      // fading away.
+      const LAST_BEAT = Math.min(
+        STOPS.length - 1,
+        VIEWPORTS - OUTRO - CIRCLE_SETTLES,
+      );
 
       // Fraction of a birth that passes before the label starts fading in. It
       // cannot simply start with its ring: the label is a child of the ring box,
@@ -345,7 +365,9 @@ export default function Services({
       // The foreground circle thumps on the same beat, and the amplitude is not
       // a typo next to the ticks' 2.4: those are 6px lines, this is 80vh across,
       // so a few percent is already a large movement.
-      const CIRCLE_PULSE = 1.04;
+      // Shared with OurMotto through circle-fall.ts, because the last beat's
+      // peak is where the circle's fall into the motto begins.
+      const CIRCLE_PULSE = PEAK;
 
       // Derived, not hand-tuned: a tick starts as late as PULSE_SPREAD and then
       // needs both legs, so this is what makes the cycle land back at resting
@@ -392,7 +414,10 @@ export default function Services({
         // Skipped until the intro has settled: before CIRCLE_SETTLES the growth
         // tween owns `scale`, and the circle is at scale 0 there anyway, so the
         // beat would be invisible as well as destructive.
-        if (viewport >= CIRCLE_SETTLES) {
+        //
+        // The last beat is not a pulse but the start of the circle's exit, so
+        // it is left to the block after this loop.
+        if (viewport >= CIRCLE_SETTLES && viewport < VIEWPORTS - 1) {
           tl.to(
             foregroundCircle.current,
             {
@@ -407,13 +432,51 @@ export default function Services({
         }
       }
 
+      // ── The last beat ──────────────────────────────────────────────────────
+      // The rise is the same thump as every other beat: power2.in, so the
+      // circle hits PEAK at speed. There the difference starts. It does not
+      // ease back to rest. It turns straight round and begins the circle's
+      // fall into OurMotto, already moving as it leaves the peak. On the pin's
+      // last frame it is at SEAM_SCALE, below its resting size and still
+      // falling. The motto's disc starts at that same scale and speed and
+      // plays the rest, so the pulse and the shrink read as one move.
+      // See circle-fall.ts for the curve.
+      //
+      // Skipped with the rest of the beat when the intro has not settled by
+      // then. That only happens with a very short service list, and the motto
+      // would then open on a slightly smaller circle than this one leaves.
+      if (VIEWPORTS - 1 >= CIRCLE_SETTLES) {
+        tl.to(
+          foregroundCircle.current,
+          { scale: PEAK, duration: 1 - SEAM, ease: "power2.in" },
+          VIEWPORTS - 1,
+        ).to(
+          foregroundCircle.current,
+          { scale: SEAM_SCALE, duration: SEAM, ease: fallToSeam },
+          VIEWPORTS - SEAM,
+        );
+      }
+
+      // ── The outro ──────────────────────────────────────────────────────────
+      // The rings drift outward and fade, as one layer, over the closing beat.
+      // A plain `to` on autoAlpha and scale: the container's scale was last
+      // written by the intro (0 -> 1), so this one picks up from 1, and
+      // autoAlpha ends on visibility: hidden so the faded labels stay out of
+      // the accessibility tree too. Ends exactly on VIEWPORTS — the frame the
+      // motto copies.
+      tl.to(
+        ringsContainer.current,
+        { autoAlpha: 0, scale: 1.15, duration: OUTRO, ease: "power2.in" },
+        VIEWPORTS - OUTRO,
+      );
+
       // ── Shared timing for the service stack ────────────────────────────────
       // Blocks are ENTER long on the way in, EXIT long on the way out, and each
       // one starts OVERLAP early so its entrance runs on top of the previous
       // block's exit — the crossfade. Because every block starts OVERLAP early,
       // consecutive starts are still exactly 1 apart: each service keeps its
-      // own 100vh, and the last block's exit lands precisely on VIEWPORTS, so
-      // the master duration stays nailed to its spacer.
+      // own 100vh, and the last block's exit lands precisely where the outro
+      // begins (VIEWPORTS - OUTRO), so the copy is gone before the rings go.
       const ENTER = 0.35;
       const EXIT = 0.35;
       const OVERLAP = 0.12;

@@ -58,7 +58,9 @@
   "Motto": {
     "label": "phương châm",
     "lead": "Không chỉ là sản phẩm",
-    "title": "chúng tôi tạo ra <accent>kết quả</accent><br></br> thực sự cho doanh nghiệp của bạn."
+    "title": "chúng tôi tạo ra <accent>kết quả</accent><br></br> thực sự cho doanh nghiệp của bạn.",
+    "measureFrom": "sản phẩm",
+    "measureTo": "kết quả"
   },
   "Projects": {
     "title": "dự án<br></br> tiêu biểu",

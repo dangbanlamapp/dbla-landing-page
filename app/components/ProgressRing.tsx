@@ -60,6 +60,14 @@ type ProgressRingProps = {
   size: string;
   /** Applied to the full-bleed centering layer, for animation targeting. */
   id?: string;
+  /**
+   * The faint track's stroke class. White by default, for the dark Projects
+   * backdrop. OurMotto hands over to Projects with the ring sitting on bare
+   * beige, where white vanishes, so both of them draw it dark at that point
+   * and Projects tweens it back to white as its backdrop arrives — see
+   * `[data-progress-track]` there.
+   */
+  trackClass?: string;
 };
 
 /**
@@ -75,7 +83,11 @@ type ProgressRingProps = {
  * drawn, and because radial ticks are not a border pattern at all; that is the
  * only reason this is not just a DashedCircle variant.
  */
-export default function ProgressRing({ size, id }: ProgressRingProps) {
+export default function ProgressRing({
+  size,
+  id,
+  trackClass = "stroke-white/20",
+}: ProgressRingProps) {
   // Two rings on one page would otherwise fight over the same ids, and the
   // second one's `url(#…)` / `href="#…"` would resolve to the first one's nodes.
   const maskId = useId();
@@ -173,7 +185,12 @@ export default function ProgressRing({ size, id }: ProgressRingProps) {
             {/* The track: the run not yet made, faint. Light rather than dark
                 because the dial sits on the Projects backdrop — a photo under
                 an 80% black overlay — where black ticks disappeared. */}
-            <use href={`#${ticksId}`} className="stroke-white/20" />
+            {/* Tagged so a section can tween its colour; see `trackClass`. */}
+            <use
+              href={`#${ticksId}`}
+              data-progress-track
+              className={trackClass}
+            />
 
             {/*
               The filled dial: the same ticks, darker, revealed by the mask. It

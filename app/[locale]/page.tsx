@@ -73,7 +73,19 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
             copy={copy.services}
           />
         )}
-        <OurMotto key={contentKey(copy.motto)} copy={copy.motto} />
+        {/*
+          The motto is the hinge between Services and Projects: it pins in
+          Services' place and hands over to Projects in place, so it has to
+          know whether each neighbour is actually there. It also draws
+          Projects' heading in its last frame, hence that heading here.
+        */}
+        <OurMotto
+          key={contentKey([copy.motto, copy.projects])}
+          copy={copy.motto}
+          projectsTitle={copy.projects?.title}
+          afterServices={services.length > 0}
+          beforeProjects={projects.length > 0}
+        />
         {projects.length > 0 && (
           <Projects
             key={contentKey([projects, copy.projects])}
