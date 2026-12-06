@@ -437,6 +437,25 @@ export default function Projects({
             { opacity: 1, duration: REVEAL_HALF, ease: "power2.inOut" },
             0,
           );
+
+          // The dial's faint track turns from dark to light on the same beat.
+          // It opens on bare beige — the frame OurMotto hands over on, where its
+          // ruler has just curled into this very ring, drawn dark — and white
+          // ticks there would vanish. Once the backdrop is up the ring sits on
+          // near-black and needs to be light again. The two colours are the
+          // trackClass the ring renders with (foreground/25) and the white/20
+          // it used to have; fromTo, so a refresh mid-pin never banks a
+          // half-turned colour as the start.
+          tl.fromTo(
+            "#projects-progress [data-progress-track]",
+            { stroke: "rgba(43, 43, 43, 0.25)" },
+            {
+              stroke: "rgba(255, 255, 255, 0.2)",
+              duration: REVEAL_HALF,
+              ease: "power2.inOut",
+            },
+            0,
+          );
           gsap.utils
             .toArray<HTMLElement>("[data-backdrop-photo]", container.current)
             .forEach((photo, i) => {
@@ -784,8 +803,7 @@ export default function Projects({
     //
     // Horizontal only, NOT overflow-hidden: on desktop the backdrop is 96vw,
     // i.e. taller than the h-screen section on any landscape screen, and a
-    // vertical clip would slice its top and bottom arcs off flat. Letting it
-    // spill up over the motto is the intended look. `clip` on one axis with
+    // vertical clip would slice its top and bottom arcs off flat. `clip` on one axis with
     // `visible` on the other is the one overflow pairing CSS honours as
     // written — `hidden` would promote the other axis to `auto` and make this
     // a scroll container.
@@ -798,11 +816,22 @@ export default function Projects({
     // below lg the project copy is positioned against the whole section and
     // places itself off the frame's diameter (see ProjectBlock), so the number
     // has to be inherited by more than the circle. See the circle's box for
-    // the values themselves.
+    // the values themselves. OurMotto declares the very same pair, because its
+    // last frame is drawn to land on exactly this circle.
+    //
+    // mt-[-100vh] tucks this section under OurMotto's last pinned viewport:
+    // its top lands where the motto's pin releases, so this pin engages on the
+    // same scroll position, in the same place. The motto sits above it
+    // (z-10) and draws this section's first frame — the orange circle, the
+    // heading, the dial and the crosshair — then hides itself, so the
+    // hand-over is a swap between two identical images rather than one section
+    // sliding over another. The heading's own entrance below still runs, out
+    // of sight under the motto, and is finished before the swap. ScrollTrigger
+    // copies the margin onto the pin spacer, so the overlap survives pinning.
     <section
       id="projects"
       ref={container}
-      className="relative isolate h-screen overflow-x-clip [--frame-d:min(80vw,40vh)] lg:[--frame-d:min(60vh,45vw)]"
+      className="relative isolate mt-[-100vh] h-screen overflow-x-clip [--frame-d:min(80vw,40vh)] lg:[--frame-d:min(60vh,45vw)]"
     >
       {/*
         Three tracks — heading/counter, the circle, the copy — laid out as ROWS
@@ -1023,6 +1052,7 @@ export default function Projects({
           <ProgressRing
             id="projects-progress"
             size="calc(var(--frame-d)*1.15)"
+            trackClass="stroke-foreground/25"
           />
         </div>
         {/*

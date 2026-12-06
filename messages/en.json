@@ -61,7 +61,9 @@
   "Motto": {
     "label": "our motto",
     "lead": "More than just products",
-    "title": "we build <accent>results</accent> that<br></br> matter to your business."
+    "title": "we build <accent>results</accent> that<br></br> matter to your business.",
+    "measureFrom": "products",
+    "measureTo": "results"
   },
   "Projects": {
     "title": "our<br></br> projects",
