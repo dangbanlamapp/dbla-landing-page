@@ -12,7 +12,7 @@ import { NAV_LINKS, isRoute } from "./nav-links";
 // Shared with MenuPanel, which prints the same legal row inside the open menu.
 import { YEAR } from "./legal";
 import { useSiteSettings } from "./SiteSettingsProvider";
-// import LanguageSwitch from "./LanguageSwitch";
+import LanguageSwitch from "./LanguageSwitch";
 import { useTranslations } from "next-intl";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -417,9 +417,7 @@ export default function Footer() {
                 ))}
               </ul>
             </nav>
-            {/* Hidden until the Vietnamese copy is ready — restore with the
-                import above, and the matching one in MenuPanel. */}
-            {/* <LanguageSwitch className="gap-space--3x" /> */}
+            <LanguageSwitch />
           </div>
         </div>
 

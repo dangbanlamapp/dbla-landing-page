@@ -10,7 +10,6 @@ import { YEAR } from "./legal";
 import { useSiteSettings } from "./SiteSettingsProvider";
 import { PILL } from "./pill";
 import ContactInfo from "./ContactInfo";
-// import LanguageSwitch from "./LanguageSwitch";
 import { MENU_EASE as EASE, MENU_LEAD as LEAD } from "./menu-motion";
 import { holdScroll } from "./scroll-hold";
 import { NAV_LINKS, isRoute } from "./nav-links";
@@ -246,8 +245,9 @@ export default function MenuPanel({
               Kaobui
             </a>
           </p>
-          {/* The language switch rides at the end of the legal row: the one
-              strip printed on every route that has the menu. */}
+          {/* No language switch here any more: it lives in the bar above the
+              panel (Header), visible whether the menu is open or not, so a
+              copy down here would only be a second one on screen. */}
           <div className="flex flex-row gap-space-base lg:flex-1 lg:justify-end lg:gap-space-2x">
             <nav aria-label={common("legal")}>
               <ul className="flex flex-row gap-space--3x whitespace-nowrap lg:gap-space-2x">
@@ -264,9 +264,6 @@ export default function MenuPanel({
                 ))}
               </ul>
             </nav>
-            {/* Hidden until the Vietnamese copy is ready — restore with the
-                import above, and the matching one in Footer. */}
-            {/* <LanguageSwitch className="gap-space--3x" onNavigate={onNavigate} /> */}
           </div>
         </div>
       </Sheet>
