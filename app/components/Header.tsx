@@ -11,6 +11,7 @@ import TransitionLink from "./TransitionLink";
 import Logo from "./Logo";
 import MenuButton from "./MenuButton";
 import MenuPanel from "./MenuPanel";
+import LanguageSwitch from "./LanguageSwitch";
 import { BAR_ROW, BAR_SHELL, BAR_SURFACE } from "./bar";
 import { PILL } from "./pill";
 import { useTranslations } from "next-intl";
@@ -67,13 +68,24 @@ export default function Header() {
             className="pointer-events-auto justify-self-start text-foreground"
           />
 
+          {/* order-last below lg puts Menu at the far right, after the
+              language switch, as it was before the switch joined the bar; at
+              lg the grid places it back in the centre cell. */}
           <MenuButton
             open={open}
             onToggle={() => setOpen((wasOpen) => !wasOpen)}
-            className={`${PILL} pointer-events-auto justify-self-center bg-accent text-background`}
+            className={`${PILL} pointer-events-auto order-last justify-self-center bg-accent text-background lg:order-0`}
           />
 
-          {/* Gone below `lg`, where the bar has only the width for the logo
+          {/* The right-hand cell: language switch, then the CTA. The switch
+              shows at every width — it was in MenuPanel's legal row, which
+              buried it a tap deep. Below lg the CTA drops out and `ml-auto`
+              pushes the switch up against the Menu toggle, so the bar reads
+              logo … VI [Menu] (EN on a Vietnamese page). */}
+          <div className="mr-space--1x ml-auto flex items-center gap-space-base justify-self-end lg:m-0 lg:gap-space-2x">
+            <LanguageSwitch className="heading-style pointer-events-auto text-base text-foreground" />
+
+            {/* Gone below `lg`, where the bar has only the width for the logo
               and the Menu toggle. It is not dropped for those readers, only
               moved: MenuPanel prints the same CTA at the foot of its nav
               column behind a matching `lg:hidden`, so exactly one copy is
@@ -81,12 +93,13 @@ export default function Header() {
               rather than missing. The two breakpoints are a pair — move one and
               the CTA either doubles up or vanishes. So is the href: this and
               the panel's copy have to point at the same place. */}
-          <TransitionLink
-            href="/contact"
-            className={`${PILL} pointer-events-auto hidden justify-self-end bg-foreground text-background lg:block`}
-          >
-            {common("getInTouch")}
-          </TransitionLink>
+            <TransitionLink
+              href="/contact"
+              className={`${PILL} pointer-events-auto hidden bg-foreground text-background lg:block`}
+            >
+              {common("getInTouch")}
+            </TransitionLink>
+          </div>
         </div>
       </header>
     </>

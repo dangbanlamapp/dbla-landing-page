@@ -6,6 +6,7 @@
 
 import TransitionLink from "./TransitionLink";
 import Logo from "./Logo";
+import LanguageSwitch from "./LanguageSwitch";
 import { BAR_ROW, BAR_SHELL, BAR_SURFACE } from "./bar";
 import { PILL } from "./pill";
 import { useTranslations } from "next-intl";
@@ -54,12 +55,17 @@ export default function BackHeader({
           there is no panel here to hold the fallback. This is the only way back,
           so it shows at every width.
         */}
-        <TransitionLink
-          href={href}
-          className={`${PILL} pointer-events-auto bg-foreground text-background`}
-        >
-          {label ?? common("backToHome")}
-        </TransitionLink>
+        {/* The language switch sits beside the back pill, as it sits beside
+            the CTA in Header — the bar is where it lives on every route. */}
+        <div className="flex items-center gap-space-base lg:gap-space-2x">
+          <LanguageSwitch className="heading-style pointer-events-auto text-base text-foreground" />
+          <TransitionLink
+            href={href}
+            className={`${PILL} pointer-events-auto bg-foreground text-background`}
+          >
+            {label ?? common("backToHome")}
+          </TransitionLink>
+        </div>
       </div>
     </header>
   );
