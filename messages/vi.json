@@ -90,6 +90,37 @@
     "title": "những con người<br></br> <accent>đứng sau sản phẩm</accent>",
     "body": "Một đội ngũ nhỏ, giàu kinh nghiệm, đồng hành cùng sản phẩm của bạn từ bản phác thảo đầu tiên đến ngày ra mắt — và cả sau đó."
   },
+  "Process": {
+    "label": "đội ngũ",
+    "title": "<accent>chúng tôi làm,</accent><br></br> bạn quyết định",
+    "body": "Bốn bước từ buổi trò chuyện đầu tiên đến ngày ra mắt, bước nào cũng có một người của chúng tôi đồng hành cùng bạn.",
+    "phases": {
+      "research": {
+        "name": "Nghiên cứu",
+        "body": "Chúng tôi tìm hiểu doanh nghiệp và khách hàng của bạn. Bạn cho chúng tôi biết thế nào là thành công.",
+        "person": "Linh",
+        "role": "quản lý dự án"
+      },
+      "design": {
+        "name": "Thiết kế",
+        "body": "Chúng tôi thiết kế từng màn hình. Mỗi thứ Sáu, bạn chọn điều bạn thấy phù hợp.",
+        "person": "Kao",
+        "role": "trưởng nhóm thiết kế"
+      },
+      "build": {
+        "name": "Xây dựng",
+        "body": "Chúng tôi biến thiết kế thành sản phẩm thật. Bạn dùng thử khi nó lớn dần.",
+        "person": "Phil",
+        "role": "kỹ sư"
+      },
+      "launch": {
+        "name": "Ra mắt & cải tiến",
+        "body": "Chúng tôi đưa sản phẩm vào hoạt động và tiếp tục cải thiện. Bạn kể chúng tôi nghe khách hàng nói gì.",
+        "person": "An",
+        "role": "trưởng nhóm phát triển"
+      }
+    }
+  },
   "Cta": {
     "title": "Bước tiến số của bạn bắt đầu từ đây.",
     "body": "Đặt lịch gọi miễn phí để cùng trao đổi về mục tiêu, thách thức và cách chúng tôi giúp doanh nghiệp của bạn phát triển."

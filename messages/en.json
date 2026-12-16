@@ -90,6 +90,37 @@
     "title": "the people behind<br></br> <accent>the work</accent>",
     "body": "A small, senior crew that stays with your product from the first sketch to launch day — and long after."
   },
+  "Process": {
+    "label": "our team",
+    "title": "<accent>we do the work,</accent><br></br> you make the calls",
+    "body": "Four steps from first chat to launch, with one of us looking after you at each.",
+    "phases": {
+      "research": {
+        "name": "Research",
+        "body": "We learn your business and your customers. You tell us what a win looks like.",
+        "person": "Linh",
+        "role": "project manager"
+      },
+      "design": {
+        "name": "Design",
+        "body": "We shape every screen. You pick what feels right, every Friday.",
+        "person": "Kao",
+        "role": "lead designer"
+      },
+      "build": {
+        "name": "Build",
+        "body": "We turn the screens into a real product. You try it as it grows.",
+        "person": "Phil",
+        "role": "engineer"
+      },
+      "launch": {
+        "name": "Launch & improve",
+        "body": "We put it live and keep making it better. You tell us what your customers say.",
+        "person": "An",
+        "role": "lead developer"
+      }
+    }
+  },
   "Cta": {
     "title": "Your next step into digital starts here.",
     "body": "Book a free call and let's talk through your goals, your challenges, and how we can help your business thrive."
