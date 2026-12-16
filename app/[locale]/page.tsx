@@ -5,9 +5,9 @@ import Header from "@/app/components/Header";
 import Hero from "@/app/components/Hero";
 import Intro from "@/app/components/Intro";
 import OurMotto from "@/app/components/OurMotto";
-import OurTeam from "@/app/components/OurTeam";
 import Projects from "@/app/components/Projects";
 import Services from "@/app/components/Services";
+import TeamProcess from "@/app/components/TeamProcess";
 import WhyUs from "@/app/components/WhyUs";
 import {
   contentKey,
@@ -100,13 +100,18 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
             copy={copy.whyUs}
           />
         )}
-        {team.length > 0 && (
-          <OurTeam
-            key={contentKey([team, copy.team])}
-            team={team}
-            copy={copy.team}
-          />
-        )}
+        {/*
+          The team as the client's process: four phases on a scope line, each
+          signed by the one person who looks after it. It replaced the card
+          grid (OurTeam, kept but unused). Unlike the old grid it renders with
+          an empty roster too — the phases are copy, and only the bylines'
+          faces come from the Team documents.
+        */}
+        <TeamProcess
+          key={contentKey([team, copy.team])}
+          team={team}
+          copy={copy.team}
+        />
         <Cta key={contentKey(copy.cta)} copy={copy.cta} />
       </main>
       <Footer />
